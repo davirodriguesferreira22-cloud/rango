@@ -194,18 +194,12 @@ input,select,textarea{background:var(--card2);border-color:#333}
 }
 @media(max-width:600px){.kc2{flex-direction:column;text-align:center}.kci .hmac{text-align:left}.qa button{min-height:80px;padding:12px 4px}}
 /* mascote */
-.amasc{display:block;width:150px;height:150px;border-radius:32px;margin:0 auto 10px;object-fit:cover;box-shadow:0 10px 30px rgb(214 242 91/.15)}
 .logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 .tip{display:flex;gap:14px;align-items:center;margin-top:16px;border-color:#3a4214;background:linear-gradient(135deg,#1f2410,var(--card))}
 .tip img{width:60px;height:60px;border-radius:18px;object-fit:cover;flex:none;animation:bob 3s ease-in-out infinite}
 .tip b{color:var(--leafd);font-size:14px}.tip p{margin:2px 0 0;font-size:15px}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
 /* login + busca */
-.auth{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
-.auth[hidden]{display:none}
-.abox{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 22px}
-.alogo{font:800 34px Nunito;display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:-.02em}
-.alogo i{width:36px;height:36px;border-radius:50%;border:7px solid var(--leaf);border-right-color:rgb(214 242 91/.3);animation:spin 8s linear infinite}
 .fres{list-style:none;margin:10px 0 0;padding:0;max-height:46vh;overflow-y:auto}
 .fres button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:10px 4px;border-top:1px solid var(--line);min-height:52px}
 .fres button:hover{background:var(--leafbg)}
@@ -317,10 +311,6 @@ input,select,textarea{background:#FFFBF3;border-color:var(--line)}
 .calh button{background:var(--leafd);color:#fff}
 .chip{background:var(--card2)}
 .toast{background:#2E2E2E;color:#fff}.toast button{color:var(--leaf)}
-.auth{background:var(--bg)}
-.abox{background:#FDEEDF;border-color:#F6DCC4;box-shadow:0 10px 40px rgb(120 80 20/.08)}
-.amasc{width:170px;height:170px;border-radius:0;box-shadow:none;object-fit:contain;margin-bottom:0}
-img.alogo{display:block;width:170px;height:auto;margin:0 auto;animation:none;border:0}
 .fres button:hover{background:var(--card2)}
 @media(max-width:899px){
  nav{background:#fff;border-top:1px solid var(--line)}
@@ -329,6 +319,51 @@ img.alogo{display:block;width:170px;height:auto;margin:0 auto;animation:none;bor
  .top{margin-top:12px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"wm wm nav" "av tx tx";row-gap:14px}
  .top .wm{display:block;grid-area:wm}.top .dnav{grid-area:nav}.top .avat{grid-area:av}.top .tg1{grid-area:tx}
 }
+/* tela de entrada */
+.auth{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#FFFDF8;overflow:auto}
+.auth[hidden]{display:none}
+.aleft{display:grid;place-items:center;padding:32px 20px}
+.abox{width:min(420px,100%);text-align:center}
+.aicon{width:92px;height:92px;border-radius:24px;display:block;margin:0 auto 22px;box-shadow:0 14px 30px rgb(15 107 43/.25)}
+.abox h1{font:900 clamp(30px,4vw,40px)/1.1 Nunito;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+.asub{color:var(--mute);font-size:17px;margin:0 0 24px}
+.abanner{background:#E9F8DD;color:var(--leafd);font-weight:700;border-radius:16px;padding:14px;margin-bottom:18px}
+#aform{display:grid;gap:12px}
+.af{display:flex;align-items:center;gap:10px;background:#F4EFE6;border:2px solid transparent;border-radius:18px;padding:0 16px;min-height:58px;transition:border-color .2s,background .2s}
+.af:focus-within{border-color:var(--leaf);background:#fff}
+.af>svg{color:var(--mute);width:22px;height:22px}
+.af input{border:0;background:transparent;min-height:54px;padding:0;font-size:17px;font-weight:600;outline:none;box-shadow:none}
+.eye{color:var(--mute);width:40px;height:40px;display:grid;place-items:center;border-radius:12px}.eye svg{width:20px;height:20px}
+.ago{min-height:58px;font-size:17px;font-weight:800;border-radius:18px!important;margin-top:4px;background:var(--leafd)!important;color:#fff!important;box-shadow:0 10px 24px rgb(15 107 43/.25)}
+#aforgot{justify-self:center}
+.amsg{min-height:22px;font-size:15px;font-weight:600;margin:12px 0 0}.amsg.ok{color:var(--leafd)}.amsg.err{color:var(--tom)}
+.aswitch{color:var(--mute);font-size:16px;margin:8px 0 0}
+.aswitch button{color:var(--leafd);font-weight:800;font-size:16px;border-bottom:2px solid var(--leaf);padding:2px 0}
+.aterms{color:#a39a8c;font-size:13px;margin-top:22px}
+.aright{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#16803a 0,#0F6B2B 45%,#0a4a1e 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px;text-align:center;min-height:100%}
+.aglow{position:absolute;left:50%;top:44%;width:620px;height:620px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgb(108 214 43/.18),transparent 62%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.06),0 0 0 110px rgb(255 255 255/.025)}
+.ncards{position:relative;display:grid;gap:14px;width:min(430px,92%);margin-bottom:6px;z-index:2}
+.nc{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:22px;padding:14px 16px;text-align:left;box-shadow:0 18px 40px rgb(0 0 0/.25)}
+.nc.n0{transform:rotate(-2deg)}.nc.n1{transform:rotate(1.5deg) translateX(22px)}
+.nc img{width:44px;height:44px;border-radius:12px;flex:none}
+.nc div{flex:1;min-width:0}.nc small{font-weight:800;font-size:13px;display:block}
+.nc b{display:block;font-size:16px;font-weight:800;line-height:1.2}.nc span{color:var(--mute);font-size:13px}
+.nc em{font-style:normal;color:#a39a8c;font-size:12px;align-self:flex-start;white-space:nowrap}
+.astage{position:relative;display:flex;align-items:center;justify-content:center;gap:24px;margin:18px 0 10px;z-index:1}
+.amasc{width:clamp(220px,24vw,320px);height:auto;filter:drop-shadow(0 22px 40px rgb(0 0 0/.35));animation:bob 4s ease-in-out infinite}
+.fl{width:62px;height:62px;border-radius:18px;background:#fff;color:var(--leafd);display:grid;place-items:center;box-shadow:0 12px 26px rgb(0 0 0/.22)}
+.fl svg{width:28px;height:28px}.f1{transform:rotate(-8deg)}.f2{transform:rotate(8deg);color:var(--org)}
+.ahl{font:900 clamp(30px,3.2vw,42px)/1.12 Nunito;margin:10px 0 12px;letter-spacing:-.02em;z-index:1}
+.ahl span{display:inline-block;background:linear-gradient(transparent 82%,var(--org) 82%,var(--org) 94%,transparent 94%);padding:0 4px}
+.atx{max-width:440px;color:rgb(255 255 255/.82);font-size:17px;margin:0 0 26px;z-index:1}
+.actl{display:flex;align-items:center;gap:16px;z-index:1}
+.actl button{width:48px;height:48px;border-radius:50%;background:rgb(255 255 255/.1);color:#fff;font-size:24px}
+.actl button:hover{background:rgb(255 255 255/.2)}
+.adots{display:flex;gap:8px}.adots i{width:10px;height:10px;border-radius:9px;background:rgb(255 255 255/.35);transition:width .3s,background .3s}
+.adots i.on{width:44px;background:var(--leaf)}
+.aright.swap .ncards,.aright.swap .ahl,.aright.swap .atx,.aright.swap .fl{animation:up .5s ease both}
+.aright.swap .nc.n1{animation-delay:.08s}
+@media(max-width:899px){.auth{grid-template-columns:minmax(0,1fr)}.aright{display:none}.aleft{min-height:100%;background:radial-gradient(90% 40% at 50% 0,#E9F8DD,transparent 70%)}}
 </style></head><body>
 <header><div class="hd">
  <div class="logo"><img src="/logo.png" alt="Rango" width="86" height="52"></div>
@@ -378,19 +413,31 @@ img.alogo{display:block;width:170px;height:auto;margin:0 auto;animation:none;bor
  <p class="note" id="ainote" hidden></p>
  <div class="res" id="res"></div>
 </div></div>
-<div class="auth" id="auth" hidden><div class="abox">
- <img class="amasc" src="/mascote.webp" alt="Calango, o mascote do Rango" width="200" height="200">
- <img class="alogo" src="/logo.png" alt="Rango" width="180" height="109">
- <p class="lead" style="text-align:center;margin:6px 0 22px">O Calango te ajuda a contar calorias, água e peso — do jeito brasileiro.</p>
- <div class="seg" id="aseg"><button data-am="in" class="on" type="button">Entrar</button><button data-am="up" type="button">Criar conta</button></div>
- <form id="aform" class="form" style="grid-template-columns:minmax(0,1fr)">
-  <label class="f">E-mail<input id="aem" type="email" autocomplete="email" required></label>
-  <label class="f">Senha<input id="apw" type="password" autocomplete="current-password" required minlength="6"></label>
-  <button class="add" id="ago" type="submit">Entrar</button>
-  <button class="lnk" id="aforgot" type="button">Esqueci minha senha</button>
- </form>
- <p class="note" id="amsg" style="text-align:center;min-height:20px"></p>
-</div></div>
+<div class="auth" id="auth" hidden>
+ <section class="aleft"><div class="abox">
+  <img class="aicon" src="/icon-192.png" alt="Rango" width="96" height="96">
+  <h1 id="atitle">Bem-vindo(a) de volta</h1>
+  <p class="asub" id="asub">Entre para ver como está o seu dia.</p>
+  <div class="abanner" id="abanner" hidden></div>
+  <form id="aform" novalidate>
+   <label class="af"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><input id="aem" type="email" autocomplete="email" placeholder="Seu e-mail" required></label>
+   <label class="af"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="apw" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="6"><button type="button" class="eye" id="aeye" aria-label="Mostrar senha"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+   <button class="add ago" id="ago" type="submit">Entrar</button>
+   <button class="lnk" id="aforgot" type="button">Esqueci minha senha</button>
+  </form>
+  <p class="amsg" id="amsg" role="status"></p>
+  <p class="aswitch"><span id="aswtxt">Não tem uma conta?</span> <button type="button" id="asw">Criar conta</button></p>
+  <p class="aterms">Conteúdo educativo — não substitui um nutricionista.</p>
+ </div></section>
+ <section class="aright" aria-hidden="true">
+  <div class="aglow"></div>
+  <div class="ncards" id="ncards"></div>
+  <div class="astage"><span class="fl f1" id="fl1"></span><img class="amasc" src="/mascote-circulo.webp" alt="" width="360" height="360"><span class="fl f2" id="fl2"></span></div>
+  <h2 class="ahl" id="ahl"></h2>
+  <p class="atx" id="atx"></p>
+  <div class="actl"><button type="button" data-sl="-1" aria-label="Anterior">‹</button><div class="adots" id="adots"></div><button type="button" data-sl="1" aria-label="Próximo">›</button></div>
+ </section>
+</div>
 <div class="toast" id="toast"><span></span><button></button></div>
 
 <script>
@@ -802,7 +849,7 @@ document.addEventListener('click',async e=>{
  else if(a==='delW'){const d=b.dataset.d,old=weights.find(x=>x.d===d);weights=weights.filter(x=>x.d!==d);store.set('weights',{list:weights}).catch(()=>{});render();toast('Pesagem apagada',()=>{weights.push(old);weights.sort((x,y)=>x.d<y.d?-1:1);store.set('weights',{list:weights}).catch(()=>{});render()})}
  else if(a==='goWeigh'){cur=today();editW=weights.some(x=>x.d===cur);view='hoje';await render();$('#wkd')?.focus()}
  else if(a==='newpw'){const p=$('#npw').value;if(p.length<6){toast('Mínimo 6 caracteres');return}const {error}=await sb.auth.updateUser({password:p});toast(error?'Não deu certo: '+error.message:'Senha trocada!');if(!error)$('#npw').value=''}
- else if(a==='logout'){await sb.auth.signOut();location.reload()}
+ else if(a==='logout'){await sb.auth.signOut();try{sessionStorage.setItem('rango:out','1')}catch(e){}location.reload()}
  else if(a==='planAdd'){const m=lastMenu.find(x=>x[0]===b.dataset.meal);if(m){cur=today();commit(m[4],m[0])}}
 });
 
@@ -815,20 +862,41 @@ async function start(user){
  if(profile)calcStreak().then(()=>{if(view==='hoje'&&streak>0)render()}).catch(()=>{});
  }
 /* login */
-let aMode='in';
-function authUI(){$('#auth').hidden=false;document.querySelectorAll('#aseg button').forEach(b=>b.classList.toggle('on',b.dataset.am===aMode));
- $('#ago').textContent=aMode==='in'?'Entrar':'Criar conta';$('#apw').autocomplete=aMode==='in'?'current-password':'new-password';$('#aforgot').hidden=aMode!=='in'}
-const amsg=(t,ok)=>{const m=$('#amsg');m.textContent=t;m.style.color=ok?'var(--leaf)':'var(--tom)'};
-$('#aseg').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(b){aMode=b.dataset.am;amsg('');authUI()}});
+let aMode='in',sl=0,slT=null;
+const IC2={bowl:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>',scale:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 10a5 5 0 0 1 8 0M12 10l1.5-2"/></svg>',drop:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>',flame:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 3s5 4.5 5 9.5a5 5 0 0 1-10 0C7 10 9 8 9 8s.5 2.5 2.5 3C11 8 12 3 12 3z"/></svg>',leaf:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zM5 19l7-7"/></svg>',cal:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
+const SLIDES=[
+ {h:['Calorias contadas,','sem complicação'],t:'Busque o alimento, escolha a porção e o Rango soma tudo — com meta feita pro seu corpo.',f:['bowl','flame'],c:[['agora','Almoço registrado','Arroz, feijão e frango · 620 kcal'],['12:40','Faltam 650 kcal hoje','Proteína: 98 de 164 g']]},
+ {h:['Peso em dia,','sem susto'],t:'Pese-se em jejum toda manhã e acompanhe a tendência, não a oscilação do dia.',f:['scale','cal'],c:[['7:05','Peso de hoje: 82,4 kg','−0,3 kg desde ontem · em jejum'],['7:06','Média da semana caindo','83,1 → 82,6 kg']]},
+ {h:['Cardápios com base','em estudos'],t:'Emagrecer, manter ou ganhar massa: um dia de comida brasileira ajustado às suas calorias.',f:['leaf','bowl'],c:[['agora','Cardápio de hoje pronto','Emagrecer · 2.020 kcal · 164 g de proteína'],['9:00','Dica do Calango','Capricha na proteína no almoço']]},
+ {h:['Água e sequência,','todo dia'],t:'Bata a meta de água e mantenha a sequência de dias registrando o que comeu.',f:['drop','flame'],c:[['15:00','Meta de água batida!','2,8 L de 2,8 L'],['21:00','5 dias seguidos','Continue amanhã pra não perder']]}];
+function drawSlide(){const S=SLIDES[sl];
+ $('#ahl').innerHTML=`${esc(S.h[0])}<br><span>${esc(S.h[1])}</span>`;$('#atx').textContent=S.t;
+ $('#ncards').innerHTML=S.c.map(([tm,ti,su],i)=>`<div class="nc n${i}"><img src="/icon-192.png" alt="" width="44" height="44"><div><small>Rango</small><b>${esc(ti)}</b><span>${esc(su)}</span></div><em>${esc(tm)}</em></div>`).join('');
+ $('#fl1').innerHTML=IC2[S.f[0]];$('#fl2').innerHTML=IC2[S.f[1]];
+ $('#adots').innerHTML=SLIDES.map((_,i)=>`<i class="${i===sl?'on':''}"></i>`).join('');
+ const r=$('.aright');r.classList.remove('swap');void r.offsetWidth;r.classList.add('swap')}
+function slideGo(d){sl=(sl+d+SLIDES.length)%SLIDES.length;drawSlide();clearInterval(slT);slT=setInterval(()=>slideGo(1),6000)}
+function authUI(){$('#auth').hidden=false;const up=aMode==='up';
+ $('#atitle').textContent=up?'Crie sua conta':'Bem-vindo(a) de volta';$('#asub').textContent=up?'Comece hoje a contar calorias, água e peso.':'Entre para ver como está o seu dia.';
+ $('#ago').textContent=up?'Criar conta':'Entrar';$('#apw').autocomplete=up?'new-password':'current-password';$('#apw').placeholder=up?'Crie uma senha (mín. 6)':'Sua senha';
+ $('#aforgot').hidden=up;$('#aswtxt').textContent=up?'Já tem uma conta?':'Não tem uma conta?';$('#asw').textContent=up?'Entrar':'Criar conta';
+ let out=null;try{out=sessionStorage.getItem('rango:out');sessionStorage.removeItem('rango:out')}catch(e){}
+ if(out){const b=$('#abanner');b.textContent='Você saiu da conta.';b.hidden=false}
+ if(!slT){drawSlide();slT=setInterval(()=>slideGo(1),6000)}}
+const amsg=(t,ok)=>{const m=$('#amsg');m.textContent=t;m.className='amsg'+(t?(ok?' ok':' err'):'')};
+$('#asw').addEventListener('click',()=>{aMode=aMode==='in'?'up':'in';amsg('');$('#abanner').hidden=true;authUI();$('#aem').focus()});
+$('#aeye').addEventListener('click',()=>{const p=$('#apw');p.type=p.type==='password'?'text':'password'});
+document.querySelector('.actl').addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(b)slideGo(+b.dataset.sl)});
 $('#aform').addEventListener('submit',async e=>{e.preventDefault();const email=$('#aem').value.trim(),password=$('#apw').value,btn=$('#ago');
+ if(!/^\S+@\S+\.\S+$/.test(email)){amsg('Digite um e-mail válido.');return}
  if(password.length<6){amsg('A senha precisa ter pelo menos 6 caracteres.');return}
- btn.disabled=true;amsg('');
- try{if(aMode==='in'){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;start(data.user)}
+ btn.disabled=true;const old=btn.textContent;btn.innerHTML='<span class="load"></span>';amsg('');
+ try{if(aMode==='in'){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;clearInterval(slT);start(data.user)}
   else{const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});if(error)throw error;
-   if(data.session)start(data.user);else amsg('Conta criada! Abra o e-mail de confirmação que enviamos e depois entre aqui.',true)}}
- catch(er){const m=String(er?.message||'');amsg(/invalid login/i.test(m)?'E-mail ou senha incorretos.':/confirm/i.test(m)?'Confirme seu e-mail antes de entrar.':/already/i.test(m)?'Este e-mail já tem conta — use Entrar.':'Não deu certo: '+m)}
- finally{btn.disabled=false}});
-$('#aforgot').addEventListener('click',async()=>{const email=$('#aem').value.trim();if(!email){amsg('Digite seu e-mail acima.');return}
+   if(data.session){clearInterval(slT);start(data.user)}else amsg('Conta criada! Abra o e-mail de confirmação que enviamos e depois entre aqui.',true)}}
+ catch(er){const m=String(er?.message||'');amsg(/invalid login/i.test(m)?'E-mail ou senha incorretos.':/confirm/i.test(m)?'Confirme seu e-mail antes de entrar.':/already/i.test(m)?'Este e-mail já tem conta — use Entrar.':/rate|limit/i.test(m)?'Muitas tentativas — espere alguns minutos.':'Não deu certo: '+m)}
+ finally{btn.disabled=false;btn.textContent=old}});
+$('#aforgot').addEventListener('click',async()=>{const email=$('#aem').value.trim();if(!email){amsg('Digite seu e-mail acima e toque aqui de novo.');$('#aem').focus();return}
  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});amsg(error?'Não deu certo: '+error.message:'Enviamos um link para redefinir a senha.',!error)});
 (async()=>{
  if(!sb){$('#app').innerHTML='<div class="wrap"><p class="empty" style="padding:30px 0">Não foi possível carregar. Verifique sua internet.</p></div>';return}
